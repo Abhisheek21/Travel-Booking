@@ -1,0 +1,591 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f0f4ff 0%, #fff8f0 100%);
+  color: #1a2033;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero {
+  padding: 56px 8vw 40px;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 12px auto 0;
+  max-width: 640px;
+  line-height: 1.6;
+  color: #4d576d;
+}
+
+.content {
+  flex: 1;
+  padding: 0 8vw 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.trip-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.control-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 14px 34px rgba(18, 38, 63, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.control-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #53617f;
+}
+
+.pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(42, 62, 106, 0.2);
+  background: white;
+  color: #2a3e6a;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.pill:hover {
+  border-color: rgba(42, 62, 106, 0.4);
+  box-shadow: 0 8px 20px rgba(17, 31, 63, 0.12);
+}
+
+.pill.active {
+  background: linear-gradient(135deg, #5b7cfa 0%, #8aa8ff 100%);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(79, 107, 255, 0.25);
+}
+
+.control-description {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6f7a94;
+  line-height: 1.5;
+}
+
+.dropdown {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(83, 97, 127, 0.2);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2a3f;
+  background: white;
+  box-shadow: 0 10px 20px rgba(16, 31, 54, 0.08);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.summary-card {
+  flex: 1;
+  min-width: 280px;
+  background: #162347;
+  color: white;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 18px 32px rgba(8, 20, 54, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.summary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.fare-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fare-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.fare-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.highlight-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.highlight-list li::before {
+  content: '✦';
+  margin-right: 8px;
+  color: #ffde85;
+}
+
+.rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #1b2540;
+}
+
+.section-heading span {
+  font-size: 0.95rem;
+  color: #66728f;
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.room-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 16px 32px rgba(22, 35, 71, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border: 1px solid rgba(48, 68, 112, 0.08);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.room-card:focus {
+  outline: 3px solid rgba(91, 124, 250, 0.55);
+  outline-offset: 4px;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 44px rgba(24, 41, 85, 0.18);
+}
+
+.room-card header h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #1b2540;
+}
+
+.room-location {
+  font-size: 0.9rem;
+  color: #6c7796;
+}
+
+.room-pricing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+.room-pricing div {
+  background: rgba(91, 124, 250, 0.08);
+  padding: 14px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.room-pricing dt {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #59678a;
+}
+
+.room-pricing dd {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2d3c64;
+}
+
+.amenities {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amenities li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #415072;
+  font-size: 0.95rem;
+}
+
+.amenities li::before {
+  content: '✔';
+  color: #3bb273;
+  font-weight: 700;
+}
+
+.footer {
+  padding: 32px 8vw 48px;
+  text-align: center;
+  color: #56617d;
+  font-size: 0.95rem;
+  background: transparent;
+}
+
+.payment-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 18, 38, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 1000;
+}
+
+.payment-card {
+  width: min(520px, 100%);
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 32px 60px rgba(14, 24, 54, 0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.payment-header {
+  padding: 24px;
+  background: linear-gradient(135deg, #4f6cff 0%, #89a7ff 100%);
+  color: white;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.payment-header h3 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.close-button {
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.close-button:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.payment-summary {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(78, 104, 204, 0.08);
+}
+
+.payment-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: #1c2640;
+  flex-wrap: wrap;
+}
+
+.summary-label {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: #4c5a7d;
+}
+
+.payment-form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.payment-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #2c3552;
+  font-weight: 600;
+}
+
+.payment-form input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(58, 78, 128, 0.25);
+  font-size: 0.95rem;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.payment-form input:focus {
+  outline: none;
+  border-color: #4f6cff;
+  box-shadow: 0 0 0 4px rgba(79, 108, 255, 0.15);
+}
+
+.payment-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.payment-actions .secondary,
+.payment-actions .primary,
+.success-actions .secondary,
+.success-actions .primary {
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.payment-actions .secondary,
+.success-actions .secondary {
+  background: white;
+  color: #3b4666;
+  border: 1px solid rgba(59, 70, 102, 0.25);
+}
+
+.payment-actions .secondary:hover,
+.success-actions .secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(18, 28, 58, 0.18);
+}
+
+.payment-actions .primary,
+.success-actions .primary {
+  background: linear-gradient(135deg, #4f6cff 0%, #8aa9ff 100%);
+  color: white;
+  box-shadow: 0 16px 28px rgba(55, 88, 220, 0.35);
+}
+
+.payment-actions .primary:hover,
+.success-actions .primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 22px 36px rgba(50, 82, 204, 0.4);
+}
+
+.payment-success-card {
+  padding: 32px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+  align-items: center;
+}
+
+.success-icon {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4bd195 0%, #2fb87a 100%);
+  box-shadow: 0 16px 32px rgba(39, 156, 110, 0.35);
+  animation: pop-in 0.5s ease;
+}
+
+.success-check {
+  font-size: 2.5rem;
+  color: #ffffff;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+}
+
+.success-burst {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.7), rgba(79, 199, 148, 0));
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.payment-success-card h4 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #1b2540;
+}
+
+.success-subtitle {
+  margin: 0;
+  color: #4c5d82;
+  font-size: 0.95rem;
+}
+
+.success-reference {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5a6da1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.success-reference span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(91, 124, 250, 0.12);
+  color: #4f6cff;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.success-details {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.success-details div {
+  padding: 14px 16px;
+  background: rgba(91, 124, 250, 0.09);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #2d3c64;
+}
+
+.success-details .summary-label {
+  color: #5a6da1;
+}
+
+.success-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 48px 6vw 32px;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .content {
+    padding: 0 6vw 64px;
+  }
+
+  .summary-card {
+    padding: 24px;
+  }
+
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
